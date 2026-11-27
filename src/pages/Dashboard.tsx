@@ -124,7 +124,7 @@ const Dashboard = () => {
       <aside className="hidden lg:flex flex-col w-64 border-r border-border/50 bg-card/50 p-4">
         <div className="flex items-center gap-2 mb-8 px-2">
           <Compass className="h-6 w-6 text-primary" />
-          <span className="text-lg font-bold">Wayfinder</span>
+          <span className="text-lg font-semibold">Wayfinder</span>
         </div>
         <nav className="space-y-1 flex-1">
           {navItems.map((item) => (
@@ -139,7 +139,7 @@ const Dashboard = () => {
         <header className="h-16 border-b border-border/50 flex items-center justify-between px-6 shrink-0">
           <div className="flex items-center gap-2 lg:hidden">
             <Compass className="h-5 w-5 text-primary" />
-            <span className="font-bold">Wayfinder</span>
+            <span className="font-semibold">Wayfinder</span>
           </div>
           <div className="hidden lg:block" />
           <div className="flex items-center gap-3">
@@ -156,13 +156,13 @@ const Dashboard = () => {
         <div className="flex-1 flex flex-col lg:flex-row pb-20 lg:pb-0">
           <div className="flex-1 p-6 lg:p-10">
             <div className="max-w-2xl mx-auto">
-              <h1 className="text-2xl lg:text-3xl font-bold mb-2">
+              <h1 className="text-2xl lg:text-3xl font-semibold mb-2">
                 {loading ? <Skeleton className="h-8 w-64" /> : `Good morning, ${displayName}`}
               </h1>
               <p className="text-muted-foreground mb-8">What do you want to get done today?</p>
 
               <div className="relative mb-10">
-                <div className="rounded-2xl border border-primary/30 bg-card p-1 animate-pulse-glow">
+                <div className="rounded-2xl border border-primary/30 bg-card p-1">
                   <textarea
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
@@ -185,7 +185,7 @@ const Dashboard = () => {
                 ) : mergedSessions.length === 0 ? (
                   <div className="text-center py-10 text-muted-foreground">
                     <Clock className="h-8 w-8 mx-auto mb-3 opacity-50" />
-                    <p className="text-sm">No sessions yet. Start by describing what you want to accomplish!</p>
+                    <p className="text-sm">No sessions yet. Describe a task above to map your first path.</p>
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -224,7 +224,7 @@ const Dashboard = () => {
                     <h3 className="text-sm font-semibold">AI Fitness</h3>
                   </div>
                   <div className="flex items-end gap-2 mb-3">
-                    <span className="text-3xl font-bold gradient-text">{fitnessScore}</span>
+                    <span className="text-3xl font-semibold gradient-text">{fitnessScore}</span>
                     <span className="text-xs text-muted-foreground mb-1">/100</span>
                   </div>
                   <div className="w-full h-2 bg-muted rounded-full mb-3">
@@ -246,7 +246,7 @@ const Dashboard = () => {
                       </button>
                     </>
                   ) : (
-                    <p className="text-sm text-muted-foreground">Complete sessions to get personalized tips!</p>
+                    <p className="text-sm text-muted-foreground">Finish a session to get tips for your level.</p>
                   )}
                 </div>
               </>

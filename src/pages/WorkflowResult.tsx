@@ -32,7 +32,7 @@ const ToolCard = ({ tool }: { tool: any }) => {
 const StepCard = ({ step, idx, copiedIdx, onCopy }: { step: any; idx: number; copiedIdx: number | null; onCopy: (text: string, idx: number) => void }) => (
   <div className="rounded-xl bg-card border border-border/50 p-6">
     <div className="flex items-start gap-4">
-      <div className="h-8 w-8 rounded-lg gradient-bg flex items-center justify-center text-sm font-bold text-primary-foreground shrink-0">
+      <div className="h-8 w-8 rounded-lg gradient-bg flex items-center justify-center text-sm font-semibold text-primary-foreground shrink-0">
         {step.step_number || step.step || idx + 1}
       </div>
       <div className="flex-1 min-w-0">
@@ -282,7 +282,7 @@ const WorkflowResultPage = () => {
         </Link>
         <div className="flex items-center gap-2 mx-auto">
           <Compass className="h-5 w-5 text-primary" />
-          <span className="font-bold">Wayfinder</span>
+          <span className="font-semibold">Wayfinder</span>
         </div>
         <div className="flex gap-2">
           <Button variant="ghost" size="icon" onClick={handleBookmark}>
@@ -297,7 +297,7 @@ const WorkflowResultPage = () => {
           <div className="inline-flex items-center gap-2 text-xs text-primary mb-3">
             <Zap className="h-3 w-3" /> Workflow
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold mb-4">{title}</h1>
+          <h1 className="text-2xl lg:text-3xl font-semibold mb-4">{title}</h1>
           {overview && <p className="text-muted-foreground">{overview}</p>}
         </div>
 
@@ -371,7 +371,7 @@ const WorkflowResultPage = () => {
               </button>
             ))}
           </div>
-          {ratingSubmitted && <p className="text-xs text-muted-foreground">Thanks for your feedback!</p>}
+          {ratingSubmitted && <p className="text-xs text-muted-foreground">Thanks. Your rating is saved.</p>}
         </section>
 
         <div className="flex gap-3 justify-center">

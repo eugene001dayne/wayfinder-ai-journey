@@ -52,7 +52,7 @@ const Profile = () => {
         </Link>
         <div className="flex items-center gap-2 mx-auto">
           <Compass className="h-5 w-5 text-primary" />
-          <span className="font-bold">Wayfinder</span>
+          <span className="font-semibold">Wayfinder</span>
         </div>
         <div className="w-24" />
       </header>
@@ -72,7 +72,7 @@ const Profile = () => {
                 <div className="w-20 h-20 rounded-full gradient-bg flex items-center justify-center mx-auto mb-4">
                   <User className="h-10 w-10 text-primary-foreground" />
                 </div>
-                <h2 className="text-lg font-bold mb-1">{user?.full_name || user?.name || "User"}</h2>
+                <h2 className="text-lg font-semibold mb-1">{user?.full_name || user?.name || "User"}</h2>
                 <p className="text-sm text-muted-foreground mb-4">{user?.role || ""}</p>
                 <div className="space-y-2 text-left">
                   {user?.email && (
@@ -97,20 +97,14 @@ const Profile = () => {
                 <div className="text-center mb-4">
                   <div className="relative w-28 h-28 mx-auto">
                     <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="42" fill="none" stroke="hsl(240 10% 14%)" strokeWidth="8" />
-                      <circle cx="50" cy="50" r="42" fill="none" stroke="url(#gradient)" strokeWidth="8" strokeLinecap="round"
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="hsl(var(--muted))" strokeWidth="8" />
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="hsl(var(--primary))" strokeWidth="8" strokeLinecap="round"
                         strokeDasharray={`${42 * 2 * Math.PI}`}
                         strokeDashoffset={`${42 * 2 * Math.PI * (1 - score / 100)}`} />
-                      <defs>
-                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="hsl(217 91% 60%)" />
-                          <stop offset="100%" stopColor="hsl(263 70% 52%)" />
-                        </linearGradient>
-                      </defs>
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div>
-                        <div className="text-2xl font-bold gradient-text">{score}</div>
+                        <div className="text-2xl font-semibold gradient-text">{score}</div>
                         <div className="text-[10px] text-muted-foreground">/ 100</div>
                       </div>
                     </div>

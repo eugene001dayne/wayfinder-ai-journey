@@ -48,7 +48,7 @@ const MyPatterns = () => {
       <aside className="hidden lg:flex flex-col w-64 border-r border-border/50 bg-card/50 p-4">
         <div className="flex items-center gap-2 mb-8 px-2">
           <Compass className="h-6 w-6 text-primary" />
-          <span className="text-lg font-bold">Wayfinder</span>
+          <span className="text-lg font-semibold">Wayfinder</span>
         </div>
         <nav className="space-y-1 flex-1">
           {navItems.map((item) => (
@@ -63,7 +63,7 @@ const MyPatterns = () => {
         <header className="h-16 border-b border-border/50 flex items-center justify-between px-6">
           <div className="flex items-center gap-2 lg:hidden">
             <Compass className="h-5 w-5 text-primary" />
-            <span className="font-bold">Wayfinder</span>
+            <span className="font-semibold">Wayfinder</span>
           </div>
           <div className="hidden lg:block" />
           <div className="flex items-center gap-3">
@@ -74,7 +74,7 @@ const MyPatterns = () => {
 
         <div className="flex-1 p-6 lg:p-10">
           <div className="max-w-3xl mx-auto">
-            <h1 className="text-2xl lg:text-3xl font-bold mb-2">My Patterns</h1>
+            <h1 className="text-2xl lg:text-3xl font-semibold mb-2">My Patterns</h1>
             <p className="text-muted-foreground mb-8">
               AI-detected habits from your sessions. Each pattern is an opportunity — act on it to level up.
             </p>

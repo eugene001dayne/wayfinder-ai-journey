@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Compass, Briefcase, Users, Store, GraduationCap, Sparkles, ArrowRight, Check, Loader2 } from "lucide-react";
+import { Compass, Briefcase, Users, Store, GraduationCap, CircleDashed, ArrowRight, Check, Loader2 } from "lucide-react";
 import { createUser, setUserId, getUserId, getUser } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -12,7 +12,7 @@ const roles = [
   { id: "freelancer", label: "Freelancer", icon: Users },
   { id: "smb", label: "SMB Owner", icon: Store },
   { id: "student", label: "Student", icon: GraduationCap },
-  { id: "other", label: "Other", icon: Sparkles },
+  { id: "other", label: "Other", icon: CircleDashed },
 ];
 
 const industries = [
@@ -136,13 +136,13 @@ const Onboarding = () => {
         <div className="w-full max-w-lg">
           <div className="flex items-center gap-2 justify-center mb-12">
             <Compass className="h-6 w-6 text-primary" />
-            <span className="text-lg font-bold">Wayfinder</span>
+            <span className="text-lg font-semibold">Wayfinder</span>
           </div>
 
           {step === 1 && (
             <div className="space-y-6 animate-fade-up">
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold mb-2">Let's set up your profile</h2>
+                <h2 className="text-2xl font-semibold mb-2">Let's set up your profile</h2>
                 <p className="text-muted-foreground text-sm">What's your name and what do you do?</p>
               </div>
               <Input placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} className="bg-card border-border/50 h-12" />
@@ -168,7 +168,7 @@ const Onboarding = () => {
           {step === 2 && (
             <div className="space-y-6 animate-fade-up">
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold mb-2">What industry are you in?</h2>
+                <h2 className="text-2xl font-semibold mb-2">What industry are you in?</h2>
                 <p className="text-muted-foreground text-sm">We'll customize recommendations for your field.</p>
               </div>
               <select
@@ -187,7 +187,7 @@ const Onboarding = () => {
           {step === 3 && (
             <div className="space-y-6 animate-fade-up">
               <div className="text-center mb-8">
-                <h2 className="text-2xl font-bold mb-2">Your AI experience</h2>
+                <h2 className="text-2xl font-semibold mb-2">Your AI experience</h2>
                 <p className="text-muted-foreground text-sm">Which AI tools have you used before?</p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -220,10 +220,10 @@ const Onboarding = () => {
 
           {step === 4 && (
             <div className="text-center animate-fade-up">
-              <div className="w-20 h-20 rounded-full gradient-bg flex items-center justify-center mx-auto mb-8 animate-pulse-glow">
+              <div className="w-20 h-20 rounded-full gradient-bg flex items-center justify-center mx-auto mb-8">
                 <Compass className="h-10 w-10 text-primary-foreground" />
               </div>
-              <h2 className="text-3xl font-bold mb-3">Your path is ready.</h2>
+              <h2 className="text-3xl font-semibold mb-3">Your path is ready.</h2>
               <p className="text-muted-foreground mb-8">Let's go.</p>
             </div>
           )}

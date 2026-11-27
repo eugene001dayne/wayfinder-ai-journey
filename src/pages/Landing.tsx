@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Zap, Target, TrendingUp, Users, Briefcase, GraduationCap, Store, Mail, Loader2, CheckCircle2, Shield, Layers } from "lucide-react";
+import { ArrowRight, Zap, MapPin, Target, TrendingUp, Users, Briefcase, GraduationCap, Store, Mail, Loader2, CheckCircle2, Shield, Layers } from "lucide-react";
 import { sendMagicLink, setPendingEmail, getUserId } from "@/lib/api";
 
 const Landing = () => {
@@ -47,7 +47,7 @@ const Landing = () => {
           <div className="flex items-center gap-2">
             {/* Your PNG logo */}
             <img src="/icon-192.png" alt="Wayfinder" width={28} height={28} className="rounded-lg" />
-            <span className="text-base font-bold text-foreground">Wayfinder</span>
+            <span className="text-base font-semibold text-foreground">Wayfinder</span>
           </div>
           <button
             onClick={() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" })}
@@ -60,13 +60,12 @@ const Landing = () => {
 
       {/* Hero */}
       <section className="pt-28 pb-20 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(217_91%_60%/0.06),transparent_70%)]" />
-        <div className="container mx-auto text-center relative z-10 max-w-4xl">
+                <div className="container mx-auto text-center relative z-10 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium mb-8">
-            <Zap className="h-3 w-3" />
+            <MapPin className="h-3 w-3" />
             Your personal AI navigator
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-5 text-foreground">
+          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-5 text-foreground">
             Stop guessing.{" "}
             <span className="gradient-text">Start doing.</span>
           </h1>
@@ -79,7 +78,7 @@ const Landing = () => {
             {sent ? (
               <div className="rounded-2xl bg-white border border-primary/20 p-8 text-center card-shadow">
                 <CheckCircle2 className="h-10 w-10 text-primary mx-auto mb-3" />
-                <h2 className="text-lg font-bold mb-2">Check your email</h2>
+                <h2 className="text-lg font-semibold mb-2">Check your email</h2>
                 <p className="text-muted-foreground text-sm mb-3">
                   We sent a magic link to <span className="text-foreground font-medium">{email}</span>.
                 </p>
@@ -101,7 +100,7 @@ const Landing = () => {
                 </div>
                 {error && <p className="text-sm text-destructive">{error}</p>}
                 <Button
-                  className="w-full rounded-xl h-11 gradient-bg text-white border-0"
+                  className="w-full rounded-xl h-11 gradient-bg text-primary-foreground border-0"
                   type="submit"
                   disabled={loading || !email.trim()}
                 >
@@ -119,7 +118,7 @@ const Landing = () => {
       {/* Problem */}
       <section className="py-16 px-4 border-t border-border">
         <div className="container mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">
+          <h2 className="text-2xl md:text-3xl font-semibold mb-4">
             Everyone knows they should use AI.{" "}
             <span className="text-muted-foreground font-normal">Almost nobody knows how.</span>
           </h2>
@@ -144,7 +143,7 @@ const Landing = () => {
       {/* How it works */}
       <section className="py-16 px-4 border-t border-border">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-12">How it works</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold text-center mb-12">How it works</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               { icon: Target, step: "01", title: "Tell us what you want", desc: "Describe your goal. We ask a few quick questions about your situation and tools." },
@@ -165,7 +164,7 @@ const Landing = () => {
       {/* Example workflow */}
       <section className="py-16 px-4 border-t border-border bg-muted/30">
         <div className="container mx-auto max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-3">What a workflow looks like</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold text-center mb-3">What a workflow looks like</h2>
           <p className="text-muted-foreground text-center text-sm mb-10">Not vague advice. A real, specific, executable plan.</p>
           <div className="rounded-xl bg-white border border-primary/20 p-6 card-shadow">
             <p className="text-xs text-primary font-medium mb-5">Example: "I want to write a weekly newsletter for my clients"</p>
@@ -176,7 +175,7 @@ const Landing = () => {
                 { step: "3", title: "Send it", tool: "Buttondown (free)", time: "5 min", desc: "Paste, preview, send. Newsletter live." },
               ].map((item) => (
                 <div key={item.step} className="flex gap-3 p-3.5 rounded-lg bg-muted/40 border border-border/50">
-                  <div className="h-6 w-6 rounded-md gradient-bg flex items-center justify-center text-[10px] font-bold text-white shrink-0 mt-0.5">
+                  <div className="h-6 w-6 rounded-md gradient-bg flex items-center justify-center text-[10px] font-semibold text-primary-foreground shrink-0 mt-0.5">
                     {item.step}
                   </div>
                   <div className="flex-1">
@@ -201,7 +200,7 @@ const Landing = () => {
       {/* Who it's for */}
       <section className="py-16 px-4 border-t border-border">
         <div className="container mx-auto max-w-4xl">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-10">Built for people who get things done</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold text-center mb-10">Built for people who get things done</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { icon: Briefcase, title: "Professionals", desc: "Automate the repetitive, focus on the strategic" },
@@ -241,7 +240,7 @@ const Landing = () => {
       {/* Final CTA */}
       <section className="py-20 px-4 border-t border-border">
         <div className="container mx-auto max-w-md text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">Ready to find your path?</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold mb-3">Ready to find your path?</h2>
           <p className="text-muted-foreground text-sm mb-8">Free to start. No password. No credit card.</p>
           {!sent ? (
             <form onSubmit={handleSubmit} className="flex gap-2 max-w-sm mx-auto">
@@ -254,7 +253,7 @@ const Landing = () => {
                 required
               />
               <Button
-                className="gradient-bg text-white border-0 rounded-xl h-11 px-4 shrink-0"
+                className="gradient-bg text-primary-foreground border-0 rounded-xl h-11 px-4 shrink-0"
                 type="submit"
                 disabled={loading}
               >
